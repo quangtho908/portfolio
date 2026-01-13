@@ -17,6 +17,14 @@ const Sidebar: React.FC<Props> = ({ content, lang, navItems, activeSection, onLa
   return (
     <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
       <div>
+        <div className="mb-8 h-36 w-36 overflow-hidden rounded-3xl border-2 border-slate-100 shadow-md transition-transform hover:rotate-3">
+          <img
+            src={content.hero.avatar}
+            alt={content.hero.name[lang]}
+            className="h-full w-full object-cover"
+          />
+        </div>
+
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
           <a href="/" onClick={(e) => { if (onBack) { e.preventDefault(); onBack(); } }}>{content.hero.name[lang]}</a>
         </h1>
@@ -50,7 +58,7 @@ const Sidebar: React.FC<Props> = ({ content, lang, navItems, activeSection, onLa
 
       <div className="mt-8 flex flex-col gap-6 lg:mt-0">
         <LanguageSwitcher current={lang} onSwitch={onLangChange} />
-        
+
         <ul className="flex items-center gap-5" aria-label="Social media">
           <li>
             <a className="block text-slate-400 hover:text-slate-900 transition-colors" href="#" target="_blank" rel="noreferrer">

@@ -105,10 +105,9 @@ const ProjectDetail: React.FC<{ project: Project; lang: Language; onBack: () => 
             </li>
           ))}
         </ul>
-
         {/* Replaced static image with ImageSlider */}
         <ImageSlider images={allImages} />
-      </header>
+      </header >
 
       <div className="space-y-16 text-slate-600 leading-relaxed">
         {project.details && (
@@ -178,18 +177,20 @@ const ProjectDetail: React.FC<{ project: Project; lang: Language; onBack: () => 
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
-          </div>
+          </div >
         )}
 
-        {!project.details && (!project.gallery || project.gallery.length === 0) && (
-          <div className="py-24 text-center border-t border-slate-100">
-            <p className="text-slate-400 font-medium">
-              {lang === 'en' ? 'Full project study coming soon...' : 'Thông tin chi tiết dự án đang được hoàn thiện...'}
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+        {
+          !project.details && (!project.gallery || project.gallery.length === 0) && (
+            <div className="py-24 text-center border-t border-slate-100">
+              <p className="text-slate-400 font-medium">
+                {lang === 'en' ? 'Full project study coming soon...' : 'Thông tin chi tiết dự án đang được hoàn thiện...'}
+              </p>
+            </div>
+          )
+        }
+      </div >
+    </div >
   );
 };
 
@@ -279,6 +280,8 @@ const App: React.FC = () => {
                 </div>
               </section>
 
+              <hr className="my-16 border-slate-100 md:my-24 lg:my-36" />
+
               {/* Experience Section */}
               <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
                 <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-white/90 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
@@ -323,6 +326,8 @@ const App: React.FC = () => {
                   ))}
                 </ol>
               </section>
+
+              <hr className="my-16 border-slate-100 md:my-24 lg:my-36" />
 
               {/* Projects Section */}
               <section id="projects" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
@@ -370,13 +375,19 @@ const App: React.FC = () => {
                   ))}
                 </ul>
               </section>
-            </div>
+
+              <footer className="max-w-md pb-16 text-sm text-slate-400 sm:pb-0">
+                <p>
+                  Built with <span className="text-slate-600">React</span>, <span className="text-slate-600">Tailwind CSS</span>, and <span className="text-slate-600">Gemini AI</span>. Designed with a clean, light, and minimalist aesthetic.
+                </p>
+              </footer>
+            </div >
           )}
-        </main>
-      </div>
+        </main >
+      </div >
 
       <GeminiAssistant content={CONTENT} />
-    </div>
+    </div >
   );
 };
 

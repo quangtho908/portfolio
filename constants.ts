@@ -20,7 +20,8 @@ export const CONTENT: Translation = {
     slogan: {
       en: "Building high-quality web experiences with a focus on clean code and performance.",
       vi: "Xây dựng trải nghiệm web chất lượng cao với sự tập trung vào mã sạch và hiệu suất."
-    }
+    },
+    avatar: "https://res.cloudinary.com/dlwpm8ivh/image/upload/v1768307326/474164566_2061290304324154_3411299684634645498_n_1_adpwmp.png"
   },
   about: {
     title: "About",

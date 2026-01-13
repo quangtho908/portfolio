@@ -38,6 +38,10 @@ export interface Translation {
     name: Record<Language, string>;
     title: Record<Language, string>;
     slogan: Record<Language, string>;
+<<<<<<< HEAD
+=======
+    avatar: string;
+>>>>>>> eba9008 (update avatar)
   };
   about: {
     title: string;
